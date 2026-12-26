@@ -4,65 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Even Cut: Balance Slice</title>
-<meta name="description" content="Cut everything exactly in half. Free on iPhone, iPad and Android.">
-<meta property="og:title" content="Even Cut: Balance Slice">
-<meta property="og:description" content="Cut everything exactly in half. Free on iPhone, iPad and Android.">
+<meta name="description" content="Cut this hammer exactly in half. Harder than it looks. Free on iPhone, iPad and Android.">
+<meta property="og:title" content="Can you cut these exactly in half?">
+<meta property="og:description" content="A hammer, an ice cream and planet Earth. Harder than it looks.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://evencut.github.io/">
 <meta property="og:image" content="https://evencut.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#24272a">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="hammer.webp" as="image">
 <style>
 @font-face{font-family:Barlow;src:url(bold.ttf);font-weight:700;font-display:swap}
 @font-face{font-family:Barlow;src:url(medium.ttf);font-weight:500;font-display:swap}
 *{box-sizing:border-box;min-width:0}
 html{color-scheme:dark}
-body{margin:0;background:#24272a;color:#f5f2eb;font:500 18px/1.45 Barlow,"Arial Narrow",system-ui,sans-serif}
-main{min-height:100svh;display:grid;grid-template-rows:minmax(0,1fr) auto}
-.cut{position:relative;height:44svh;min-height:240px;overflow:hidden;background:#24272a url(poster.jpg) 50% 19%/cover}
-.cut video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 19%}
-.get{padding:18px max(20px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:4px solid #c9a24f;width:100%}
-.in{max-width:460px;margin:auto}
-.name{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:#d8d3c8}
-.name img{width:36px;height:36px;border-radius:9px}
-h1{font-weight:700;font-size:clamp(32px,9vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
-p{margin:0 0 18px;color:#d8d3c8}
-.b{display:flex;flex-direction:column;gap:10px}
-.b a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 16px;border-radius:10px;font-weight:700;font-size:20px;text-decoration:none;color:#f5f2eb;border:2px solid #c9a24f}
-.b a.main{background:#dcb765;border-color:#dcb765;color:#231f18}
-a:focus-visible{outline:3px solid #f5f2eb;outline-offset:3px}
-footer{margin-top:16px;font-size:15px;display:flex;gap:4px 18px;flex-wrap:wrap}
-footer a{color:#bdb8ae;padding:8px 0}
-@media(min-width:800px){
-main{grid-template:1fr/1fr 1fr}
-.cut{height:100svh}
-.get{border-top:0;border-left:4px solid #c9a24f;display:grid;align-items:center;padding:40px}
+body{margin:0;background:#24272a;color:#f5f2eb;font:500 18px/1.35 Barlow,"Arial Narrow",system-ui,sans-serif;overflow-x:clip}
+main{height:100svh;min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.top,.get{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.top{padding-top:8px;padding-bottom:10px}
+.name{display:flex;align-items:center;gap:9px;font-size:16px;color:#d8d3c8}
+.name img{width:28px;height:28px;border-radius:7px}
+#step{margin-left:auto;white-space:nowrap}
+.name button{width:44px;height:44px;margin-right:-10px;padding:10px;background:none;border:0;color:#d8d3c8;cursor:pointer}
+.name svg{display:block;width:24px;height:24px}
+h1{font-weight:700;font-size:clamp(30px,8.6vw,46px);line-height:1.05;margin:0 0 3px;font-variant-numeric:tabular-nums}
+#sub{margin:0;color:#d8d3c8}
+.stage{position:relative;background:#33373a url(slate.webp) 50%/cover;border-block:4px solid #c9a24f;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.get{padding-top:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.act{min-height:48px;display:grid;align-items:center;margin-bottom:10px}
+.act p{margin:0;color:#d8d3c8}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row>*{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 10px;border-radius:10px;border:2px solid #c9a24f;font:700 18px/1.15 Barlow,"Arial Narrow",system-ui,sans-serif;color:#f5f2eb;background:none;text-decoration:none;cursor:pointer}
+.row .main{background:#dcb765;border-color:#dcb765;color:#231f18}
+.row .light{background:#f5f2eb;border-color:#f5f2eb;color:#231f18}
+.row .plain{background:#3b4043;border-color:#3b4043}
+#stores>*{min-height:56px;font-weight:500;font-size:15px}
+#stores b{display:block;font-size:21px;line-height:1.05}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #f5f2eb;outline-offset:2px}
+canvas:focus-visible{outline-offset:-5px}
+footer{padding:4px 16px 20px;font-size:15px;display:flex;gap:4px 18px;flex-wrap:wrap}
+footer a{color:#bdb8ae;padding:10px 0}
+@media(min-width:800px) and (min-height:480px){
+main{min-height:0;grid-template:1fr auto auto 1fr/minmax(0,1.15fr) minmax(0,1fr)}
+.stage{grid-area:1/1/5/2;border:0;border-right:4px solid #c9a24f}
+.top{grid-area:2/2}.get{grid-area:3/2}
+.top,.get{width:100%;max-width:520px;padding-left:44px;padding-right:44px}
+.name{margin-bottom:10px}
+#sub{min-height:2.7em;font-size:20px}
+footer{position:absolute;right:28px;bottom:0;padding-bottom:12px}
+body{position:relative}
 }
 </style>
 </head>
 <body>
 <main>
-<div class="cut"><video src="cut.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="The game cutting a bowling ball, a treasure chest and planet Earth in half"></video></div>
-<section class="get"><div class="in">
-<div class="name"><img src="icon.png" alt="">Even Cut: Balance Slice</div>
-<h1>Cut everything exactly in half</h1>
-<p>120 objects, 8 blades. Draw one line and let the scale decide.</p>
-<div class="b" id="stores">
-<a class="main" id="ios" href="https://apps.apple.com/app/id6851219487">Free on the App Store</a>
-<a class="main" id="android" href="https://play.google.com/store/apps/details?id=com.ygsoftware.perfecthalf">Free on Google Play</a>
+<div class="top">
+<div class="name"><img src="icon.png" alt="">Even Cut: Balance Slice<span id="step">1 of 3</span>
+<button id="snd" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path id="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path id="off" d="m16 9.5 5 5m0-5-5 5" hidden/></svg></button></div>
+<h1 id="title">Cut this hammer 50/50</h1>
+<p id="sub" aria-live="polite">Drag one line across it. The scale decides.</p>
 </div>
-<footer><a href="https://sites.google.com/view/evencutpripol/en">Privacy</a><a href="https://sites.google.com/view/even-cut-teruse/en">Terms</a><a href="https://sites.google.com/view/evencutsup/en">Support</a></footer>
-</div></section>
+<div class="stage"><canvas id="cv" tabindex="0" role="img" aria-label="An object to cut in half. Drag a line across it, or use the arrow keys to move and turn the line and Enter to cut."></canvas></div>
+<section class="get">
+<div class="act">
+<p id="pitch">120 objects and 8 blades in the full game.</p>
+<div class="row" id="again" hidden><button class="plain" id="retry" type="button">Try again</button><button class="light" id="go" type="button">Next: ice cream</button></div>
+</div>
+<div class="row" id="stores">
+<a class="main" id="ios" href="https://apps.apple.com/app/id6851219487"><span>Free on the<b>App Store</b></span></a>
+<a class="main" id="android" href="https://play.google.com/store/apps/details?id=com.ygsoftware.perfecthalf"><span>Free on<b>Google Play</b></span></a>
+</div>
+</section>
 </main>
-<script>
-{
-const ua=navigator.userAgent, ios=document.getElementById('ios'), android=document.getElementById('android');
-const isAndroid=/Android/i.test(ua), isIos=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
-if(isAndroid){document.getElementById('stores').prepend(android);ios.classList.remove('main')}
-else if(isIos)android.classList.remove('main');
-const v=document.querySelector('video');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
-}
-</script>
+<footer><a href="https://sites.google.com/view/evencutpripol/en">Privacy</a><a href="https://sites.google.com/view/even-cut-teruse/en">Terms</a><a href="https://sites.google.com/view/evencutsup/en">Support</a></footer>
+<script src="game.js"></script>
 </body>
 </html>
