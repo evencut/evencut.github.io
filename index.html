@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Even Cut: Balance Slice</title>
+<meta name="description" content="Cut everything exactly in half. Free on iPhone, iPad and Android.">
+<meta property="og:title" content="Even Cut: Balance Slice">
+<meta property="og:description" content="Cut everything exactly in half. Free on iPhone, iPad and Android.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://evencut.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#24272a">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:Barlow;src:url(bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(medium.ttf);font-weight:500;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark}
+body{margin:0;background:#24272a;color:#f5f2eb;font:500 18px/1.45 Barlow,"Arial Narrow",system-ui,sans-serif}
+main{min-height:100svh;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.cut{position:relative;height:44svh;min-height:240px;overflow:hidden;background:#24272a url(poster.jpg) 50% 19%/cover}
+.cut video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 19%}
+.get{padding:18px max(20px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:4px solid #c9a24f;width:100%}
+.in{max-width:460px;margin:auto}
+.name{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:#d8d3c8}
+.name img{width:36px;height:36px;border-radius:9px}
+h1{font-weight:700;font-size:clamp(32px,9vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 18px;color:#d8d3c8}
+.b{display:flex;flex-direction:column;gap:10px}
+.b a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 16px;border-radius:10px;font-weight:700;font-size:20px;text-decoration:none;color:#f5f2eb;border:2px solid #c9a24f}
+.b a.main{background:#dcb765;border-color:#dcb765;color:#231f18}
+a:focus-visible{outline:3px solid #f5f2eb;outline-offset:3px}
+footer{margin-top:16px;font-size:15px;display:flex;gap:4px 18px;flex-wrap:wrap}
+footer a{color:#bdb8ae;padding:8px 0}
+@media(min-width:800px){
+main{grid-template:1fr/1fr 1fr}
+.cut{height:100svh}
+.get{border-top:0;border-left:4px solid #c9a24f;display:grid;align-items:center;padding:40px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="cut"><video src="cut.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="The game cutting a bowling ball, a treasure chest and planet Earth in half"></video></div>
+<section class="get"><div class="in">
+<div class="name"><img src="icon.png" alt="">Even Cut: Balance Slice</div>
+<h1>Cut everything exactly in half</h1>
+<p>120 objects, 8 blades. Draw one line and let the scale decide.</p>
+<div class="b" id="stores">
+<a class="main" id="ios" href="https://apps.apple.com/app/id6851219487">Free on the App Store</a>
+<a class="main" id="android" href="https://play.google.com/store/apps/details?id=com.ygsoftware.perfecthalf">Free on Google Play</a>
+</div>
+<footer><a href="https://sites.google.com/view/evencutpripol/en">Privacy</a><a href="https://sites.google.com/view/even-cut-teruse/en">Terms</a><a href="https://sites.google.com/view/evencutsup/en">Support</a></footer>
+</div></section>
+</main>
+<script>
+{
+const ua=navigator.userAgent, ios=document.getElementById('ios'), android=document.getElementById('android');
+const isAndroid=/Android/i.test(ua), isIos=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+if(isAndroid){document.getElementById('stores').prepend(android);ios.classList.remove('main')}
+else if(isIos)android.classList.remove('main');
+const v=document.querySelector('video');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+}
+</script>
+</body>
+</html>
